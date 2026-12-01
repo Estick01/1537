@@ -170,7 +170,13 @@ main > section:not(.hero):not(.carta):not(.casa) { padding: var(--s6) 0; }
 }
 .carta-intro { width: min(440px, 80vw); display: flex; flex-direction: column; justify-content: center; padding-right: var(--s4); }
 .carta-intro h2 { font-size: clamp(3rem, 6vw, 5.6rem); }
-.carta-pista-hint { font: 600 .78rem/1 var(--texto); letter-spacing: .22em; text-transform: uppercase; color: #9a6c1c; margin-top: var(--s2); }
+.carta-pista-hint { font: 600 .74rem/1.4 var(--texto); letter-spacing: .18em; text-transform: uppercase; color: #9a6c1c; margin-top: var(--s3); }
+.hint-movil { display: none; }
+html:not(.js-pin) .hint-desk { display: none; }
+html:not(.js-pin) .hint-movil { display: inline; }
+.btn-negro { background: var(--negro); color: var(--hueso); }
+.btn-negro::before { background: var(--oro); }
+.btn-negro:hover { color: var(--negro); }
 .plato { width: clamp(260px, 24vw, 340px); display: flex; flex-direction: column; }
 .plato-foto { overflow: hidden; border-radius: 18px; aspect-ratio: 3 / 4; background: var(--negro-3); margin-bottom: var(--s2); }
 .plato-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
@@ -178,12 +184,8 @@ main > section:not(.hero):not(.carta):not(.casa) { padding: var(--s6) 0; }
 .plato-info { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); margin-bottom: 6px; }
 .precio { font: 700 1.3rem/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .plato p { font-size: .95rem; margin: 0; }
-.carta-fin { width: min(360px, 78vw); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--s2); padding-left: var(--s3); }
-.carta-fin p { font: 700 2rem/1.05 var(--display); text-transform: uppercase; color: var(--negro); }
-.carta-fin .btn-oro { background: var(--negro); color: var(--hueso); }
-.carta-fin .btn-oro::before { background: var(--oro); }
-.carta-fin .btn-oro:hover { color: var(--negro); }
-.carta-barra { position: absolute; left: var(--pad); right: var(--pad); bottom: 24px; height: 2px; background: rgba(12, 11, 10, .12); max-width: var(--wrap); margin: 0 auto; }
+.carta-pie { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; align-items: center; gap: var(--s3); max-width: calc(var(--wrap) + var(--pad) * 2); margin: 0 auto; padding: 0 var(--pad); }
+.carta-barra { flex: 1; height: 2px; background: rgba(12, 11, 10, .12); }
 .carta-barra span { display: block; height: 100%; background: var(--negro); transform: scaleX(0); transform-origin: left; }
 
 /* 4 · Noches */
@@ -239,6 +241,7 @@ html:not(.js-pin) .carta-pin { height: auto; min-height: 0; padding: var(--s6) 0
 html:not(.js-pin) .carta-pista { overflow-x: auto; width: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding-top: 0; scrollbar-width: none; }
 html:not(.js-pin) .carta-pista > * { flex: none; scroll-snap-align: start; }
 html:not(.js-pin) .carta-barra { display: none; }
+html:not(.js-pin) .carta-pie { position: static; justify-content: flex-end; margin-top: var(--s2); }
 
 @media (prefers-reduced-motion: reduce) {
   .franja-pista { animation: none; }

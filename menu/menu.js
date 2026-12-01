@@ -78,6 +78,22 @@ const seccionHTML = ([id, nombre], i) => {
 $("[data-secciones]").innerHTML = CATEGORIAS.filter(([id]) => porCategoria(id).length).map(seccionHTML).join("");
 const franja = $("[data-franja]");
 if (franja) franja.innerHTML = franjaHTML();
+
+// Si se llega con #categoria (desde la página principal), saltar a esa sección ya construida.
+// La página cambia de alto mientras cargan fuentes, imágenes y la portada fija, así que el salto
+// se repite cada vez que el documento cambia de tamaño durante 3 s, salvo que la persona ya se haya movido.
+(() => {
+  const destino = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!destino) return;
+  let movido = false;
+  const alinear = () => { if (!movido) destino.scrollIntoView({ behavior: "instant", block: "start" }); };
+  const parar = () => { movido = true; };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => window.addEventListener(ev, parar, { once: true, passive: true }));
+  const ro = new ResizeObserver(alinear);
+  ro.observe(document.body);
+  requestAnimationFrame(alinear);
+  setTimeout(() => { ro.disconnect(); alinear(); }, 3000);
+})();
 const pista = $("[data-cats-pista]");
 const luz = $("[data-cats-luz]");
 pista.insertAdjacentHTML("beforeend", CATEGORIAS

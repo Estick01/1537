@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://degegjxjnylvuxfwiljz.supabase.co">
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Caslon+Text:ital@1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/carta-acceso.css?v=3">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -95,8 +96,13 @@
         <div class="carta-pista" data-pista>
           <div class="carta-intro">
             <h2 id="carta-t">Lo que se pide en la casa</h2>
-            <p>Platos y copas de la carta vigente, en pesos colombianos. Lo nariñense va marcado en oro.</p>
-            <span class="carta-pista-hint" aria-hidden="true">Desliza →</span>
+            <p>Seis de los 116 productos de la carta: cocina, coctelería y licores por botella o shot. Lo nariñense va marcado en oro.</p>
+            <a class="ver-carta" href="menu/index.html">
+              <span class="ver-carta-fotos" aria-hidden="true"><img src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1793841547821-whatsapp-image-2026-11-04-at-8-16-31-pm.webp" alt="" width="80" height="80" loading="lazy"><img src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1781244900158-imagen-actual.webp" alt="" width="80" height="80" loading="lazy"><img src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1793841602738-whatsapp-image-2026-11-04-at-8-16-31-pm-2.webp" alt="" width="80" height="80" loading="lazy"></span>
+              <span class="ver-carta-txt"><b>Ver la carta completa</b><small>116 productos</small></span>
+              <span class="ver-carta-flecha" aria-hidden="true">→</span>
+            </a>
+            <span class="carta-pista-hint" aria-hidden="true"><span class="hint-desk">O baja y recorre los favoritos ↓</span><span class="hint-movil">O desliza y recorre los favoritos →</span></span>
           </div>
           <article class="plato">
             <div class="plato-foto"><img src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1793841547821-whatsapp-image-2026-11-04-at-8-16-31-pm.webp" alt="Picada Galeras servida para compartir" loading="lazy" width="675" height="900"></div>
@@ -128,12 +134,30 @@
             <div class="plato-info"><h3>Jarra de margarita</h3><span class="precio">$145.000</span></div>
             <p>José Cuervo Silver, triple sec y limón fresco, para la mesa entera.</p>
           </article>
-          <div class="carta-fin">
-            <p>La carta completa tiene más platos, coctelería y botellas.</p>
-            <a class="btn btn-oro" href="menu/index.html"><span>Abrir la carta</span></a>
+          <div class="afiche" data-afiche>
+            <span class="afiche-ojo">La carta completa</span>
+            <div class="afiche-escena" aria-hidden="true">
+              <span class="afiche-num" data-afiche-num>116</span>
+              <img class="afiche-botella" data-afiche-botella src="https://1537pasto.com/products/licores/don-julio-reposado.png" alt="" width="600" height="600" loading="lazy">
+            </div>
+            <p class="afiche-t"><span class="sr">116 </span>productos para elegir esta noche</p>
+            <ul class="afiche-cats">
+              <li><a href="menu/index.html#cocteles"><img class="" src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1781244900158-imagen-actual.webp" alt="" width="64" height="64" loading="lazy">Cócteles <small>36</small></a></li>
+              <li><a href="menu/index.html#licores"><img class="recorte" src="https://1537pasto.com/products/licores/the-macallan-12-anos.png" alt="" width="64" height="64" loading="lazy">Licores <small>49</small></a></li>
+              <li><a href="menu/index.html#comida"><img class="" src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1781245597238-imagen-actual.webp" alt="" width="64" height="64" loading="lazy">Comida <small>12</small></a></li>
+              <li><a href="menu/index.html#bebidas"><img class="" src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1792029448774-img-3402-jpg.webp" alt="" width="64" height="64" loading="lazy">Bebidas <small>19</small></a></li>
+              <li><a href="menu/index.html#promociones"><img class="" src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1784861330544-ld-ilc-01.webp" alt="" width="64" height="64" loading="lazy">Promos <small>3</small></a></li>
+            </ul>
+            <a class="afiche-btn" href="menu/index.html"><span>Abrir la carta</span><span class="afiche-btn-flecha" aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="carta-barra" aria-hidden="true"><span data-barra></span></div>
+        <div class="carta-pie">
+          <div class="carta-barra" aria-hidden="true"><span data-barra></span></div>
+          <a class="carta-atajo" href="menu/index.html" data-atajo>
+            <span class="atajo-fotos" aria-hidden="true"><img src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1792450460102-coctel-tropical-entre-citricos-y-menta.webp" alt="" width="56" height="56" loading="lazy"><img src="https://degegjxjnylvuxfwiljz.supabase.co/storage/v1/object/public/menu-images/products/1781245597238-imagen-actual.webp" alt="" width="56" height="56" loading="lazy"></span>
+            Carta completa <small>116</small><span class="atajo-flecha" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -198,7 +222,7 @@
             </details>
             <details class="faq">
               <summary>¿Puedo ver la carta antes de ir?</summary>
-              <p>Sí, la carta con precios está en <a href="menu/index.html">1537pasto.com/menu</a>.</p>
+              <p>Sí, la <a href="menu/index.html">carta completa con precios</a> está aquí mismo.</p>
             </details>
           </div>
         </div>
@@ -227,6 +251,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

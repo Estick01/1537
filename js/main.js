@@ -167,14 +167,30 @@
     if (!carta || !pista) return undefined;
     doc.classList.add("js-pin");
     const distancia = () => Math.max(0, pista.scrollWidth - window.innerWidth);
-    gsap.to(pista, {
+    const pie = $(".carta-pie");
+    const recorrido = gsap.to(pista, {
       x: () => -distancia(), ease: "none",
       scrollTrigger: {
         trigger: carta, start: "top top", end: () => `+=${distancia()}`,
         pin: true, scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (self) => barraCarta && gsap.set(barraCarta, { scaleX: self.progress }),
+        onUpdate: (self) => {
+          if (barraCarta) gsap.set(barraCarta, { scaleX: self.progress });
+          // Al llegar al afiche final, el acceso fijo sobra: se oculta.
+          pie?.classList.toggle("en-fin", self.progress > 0.86);
+        },
       },
     });
+
+    // Afiche final: la botella sube girando sobre el 116 mientras el recorrido llega a él.
+    const afiche = $("[data-afiche]");
+    const botella = $("[data-afiche-botella]");
+    const num = $("[data-afiche-num]");
+    if (afiche && botella && num) {
+      gsap.set(botella, { xPercent: -50, x: 0 });
+      const enAfiche = { trigger: afiche, containerAnimation: recorrido, start: "left right", end: "right right", scrub: true };
+      gsap.fromTo(botella, { yPercent: 55, rotation: -30, scale: 0.7 }, { yPercent: 0, rotation: 10, scale: 1, ease: "none", scrollTrigger: enAfiche });
+      gsap.fromTo(num, { xPercent: 35, opacity: 0.15 }, { xPercent: 0, opacity: 1, ease: "none", scrollTrigger: { ...enAfiche } });
+    }
     return () => doc.classList.remove("js-pin");
   });
 

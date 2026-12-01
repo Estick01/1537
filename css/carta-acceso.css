@@ -1,0 +1,102 @@
+/* 1537 · Accesos a la carta completa dentro del recorrido de la portada */
+
+/* ── Botón de entrada: fotos redondas encimadas + texto + flecha ── */
+.ver-carta {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; margin-top: var(--s1);
+  padding: 6px 6px 6px 6px; border-radius: 999px; background: var(--negro); color: var(--hueso); text-decoration: none;
+  box-shadow: 0 18px 30px -18px rgba(12, 11, 10, .7);
+  transition: background-color .3s, transform .2s var(--ease);
+}
+.ver-carta-fotos { display: flex; padding-left: 2px; }
+.ver-carta-fotos img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--negro); transition: transform .45s var(--ease); }
+.ver-carta-fotos img + img { margin-left: -16px; }
+.ver-carta-txt { display: grid; gap: 2px; line-height: 1.15; }
+.ver-carta-txt b { font: 600 .98rem/1.1 var(--texto); }
+.ver-carta-txt small { font-size: .74rem; color: var(--hueso-3); }
+.ver-carta-flecha { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--oro); color: var(--negro); font-size: 1.1rem; transition: transform .35s var(--ease), background-color .3s; }
+.ver-carta:hover { background: #221e1a; }
+.ver-carta:hover .ver-carta-fotos img:nth-child(2) { transform: translateX(8px) rotate(-6deg); }
+.ver-carta:hover .ver-carta-fotos img:nth-child(3) { transform: translateX(16px) rotate(6deg); }
+.ver-carta:hover .ver-carta-txt { transform: translateX(14px); }
+.ver-carta-txt { transition: transform .45s var(--ease); }
+.ver-carta:hover .ver-carta-flecha { transform: translateX(4px); background: var(--hueso); }
+.ver-carta:active { transform: scale(.98); }
+
+/* ── Afiche final: 116 gigante con la botella encima ── */
+.afiche {
+  position: relative; isolation: isolate; overflow: hidden; flex: none;
+  width: min(520px, 86vw); display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 22px;
+  border-radius: 26px; color: var(--hueso);
+  background: radial-gradient(90% 60% at 50% 32%, #74202a 0%, #4a1018 45%, #2a080d 100%);
+  box-shadow: 0 40px 70px -40px rgba(74, 16, 24, .8);
+}
+.afiche::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(40% 30% at 50% 46%, rgba(233, 196, 126, .28), transparent 70%); }
+.afiche-ojo { font: 600 .74rem/1 var(--texto); letter-spacing: .24em; text-transform: uppercase; color: var(--oro-2); }
+.afiche-escena { position: relative; flex: 1; min-height: 220px; display: flex; align-items: center; justify-content: flex-start; padding-left: 4px; }
+.afiche-num {
+  display: block; font: 900 clamp(9rem, 15vw, 15.5rem)/.78 var(--display); letter-spacing: -.02em;
+  background: linear-gradient(180deg, #f3d79c 0%, #d1a75a 70%, #a77d35 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  will-change: transform;
+}
+.afiche-botella {
+  position: absolute; left: 74%; bottom: -8%; width: 62%; max-width: 310px; height: auto;
+  transform: translateX(-50%) rotate(10deg); filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .65));
+  will-change: transform; transition: filter .4s;
+}
+.afiche:hover .afiche-botella { filter: drop-shadow(0 36px 34px rgba(0, 0, 0, .7)) brightness(1.06); }
+.carta .afiche-t { margin: 0; max-width: none; font: 900 clamp(1.7rem, 2.5vw, 2.2rem)/.95 var(--display); text-transform: uppercase; color: var(--hueso); }
+
+.afiche-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.afiche-cats a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 4px; border-radius: 999px;
+  background: rgba(241, 232, 214, .08); border: 1px solid rgba(241, 232, 214, .18); color: var(--hueso);
+  font-size: .85rem; text-decoration: none; transition: background-color .25s, color .25s, border-color .25s, transform .2s var(--ease);
+}
+.afiche-cats img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; transition: transform .4s var(--ease); }
+.afiche-cats img.recorte { object-fit: contain; background: #2a1a12; padding: 2px; }
+.afiche-cats small { font-size: .7rem; opacity: .6; }
+.afiche-cats a:hover { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+.afiche-cats a:hover img { transform: scale(1.12) rotate(-8deg); }
+.afiche-cats a:active { transform: scale(.97); }
+
+.afiche-btn {
+  display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 0 7px 0 24px; border-radius: 999px;
+  background: var(--oro); color: var(--negro); font: 600 1rem/1 var(--texto); text-decoration: none;
+  transition: background-color .3s, transform .2s var(--ease);
+}
+.afiche-btn-flecha { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--negro); color: var(--oro-2); font-size: 1.1rem; transition: transform .4s var(--ease); }
+.afiche-btn:hover { background: var(--hueso); }
+.afiche-btn:hover .afiche-btn-flecha { transform: translateX(-4px) rotate(-35deg); }
+.afiche-btn:active { transform: scale(.98); }
+
+/* ── Acceso fijo junto a la barra de progreso ── */
+.carta-atajo {
+  flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 18px 4px 4px; border-radius: 999px;
+  background: var(--negro); color: var(--hueso); font: 600 .9rem/1 var(--texto); text-decoration: none;
+  box-shadow: 0 14px 26px -16px rgba(12, 11, 10, .8);
+  transition: opacity .4s var(--ease), transform .4s var(--ease), background-color .25s, color .25s;
+}
+.carta-atajo small { font-size: .72rem; opacity: .6; }
+.atajo-fotos { display: flex; }
+.atajo-fotos img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--negro); }
+.atajo-fotos img + img { margin-left: -14px; }
+.atajo-flecha { display: inline-block; animation: empuja 2.8s ease-in-out infinite; }
+.carta-atajo:hover { background: var(--oro); color: var(--negro); }
+.carta-atajo:hover .atajo-fotos img { border-color: var(--oro); }
+.carta-pie.en-fin .carta-atajo { opacity: 0; transform: translateY(12px); pointer-events: none; }
+@keyframes empuja { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(6px); } }
+
+/* Sin recorrido fijado (celular): el afiche se ve completo, sin escena de scroll */
+html:not(.js-pin) .afiche { width: 84vw; }
+html:not(.js-pin) .afiche-num { font-size: clamp(7.5rem, 34vw, 10rem); }
+html:not(.js-pin) .afiche-escena { min-height: 200px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .atajo-flecha { animation: none; }
+  .ver-carta-fotos img, .ver-carta-txt, .afiche-cats img, .afiche-btn-flecha { transition: none; }
+}
+@media (max-width: 560px) {
+  .ver-carta { align-self: stretch; }
+  .ver-carta-txt small { display: none; }
+  .ver-carta-flecha { margin-left: auto; }
+}
