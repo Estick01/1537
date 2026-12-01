@@ -96,6 +96,8 @@ html:not(.js-pin) .afiche-escena { min-height: 200px; }
   .ver-carta-fotos img, .ver-carta-txt, .afiche-cats img, .afiche-btn-flecha { transition: none; }
 }
 @media (max-width: 560px) {
+  .atajo-fotos { display: none; }
+  .carta-atajo { padding: 0 16px; }
   .ver-carta { align-self: stretch; }
   .ver-carta-txt small { display: none; }
   .ver-carta-flecha { margin-left: auto; }

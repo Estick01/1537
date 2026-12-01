@@ -3,6 +3,7 @@ import { PRODUCTOS } from "./carta.js";
 import { esc, src, contener, titulo, selloClase } from "./util.js";
 import { capituloHTML, franjaHTML } from "./capitulos.js";
 import { montarDetalle } from "./detalle.js";
+import { montarCarruseles } from "./carrusel.js";
 
 const CATEGORIAS = Object.freeze([
   ["imperdibles", "Imperdibles"], ["cocteles", "Cócteles"], ["licores", "Licores"],
@@ -59,7 +60,7 @@ const seccionHTML = ([id, nombre], i) => {
   if (!items.length) return "";
   const cabeza = capituloHTML(id, nombre, i + 1, items);
   if (id === "imperdibles") {
-    return `<section class="seccion" id="${id}" aria-labelledby="${id}-t" data-seccion>${cabeza}<div class="seccion-cuerpo"><div class="carril">${items.map(destacadoHTML).join("")}</div></div></section>`;
+    return `<section class="seccion" id="${id}" aria-labelledby="${id}-t" data-seccion>${cabeza}<div class="seccion-cuerpo"><div class="carril-marco" data-carrusel-marco><div class="carril" data-carrusel aria-label="Imperdibles: desliza o usa las flechas">${items.map(destacadoHTML).join("")}</div><div class="carril-ctrl"><button class="carril-btn" type="button" data-car-prev aria-label="Ver anteriores">←</button><span class="carril-prog" aria-hidden="true"><i data-car-barra></i></span><button class="carril-btn" type="button" data-car-next aria-label="Ver siguientes">→</button></div></div></div></section>`;
   }
   const grupos = new Map();
   items.forEach((p) => {
@@ -76,6 +77,7 @@ const seccionHTML = ([id, nombre], i) => {
 
 /* ── Pintar la carta ── */
 $("[data-secciones]").innerHTML = CATEGORIAS.filter(([id]) => porCategoria(id).length).map(seccionHTML).join("");
+montarCarruseles();
 const franja = $("[data-franja]");
 if (franja) franja.innerHTML = franjaHTML();
 

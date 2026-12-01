@@ -70,6 +70,8 @@
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  // En celulares la barra del navegador cambia el alto al hacer scroll: no recalcular por eso.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ── Scroll suave ── */
   if (window.Lenis) {
@@ -158,12 +160,12 @@
     });
   }
 
-  /* ── Carta: recorrido horizontal fijado (solo en pantallas anchas) ── */
+  /* ── Carta: recorrido horizontal fijado (en todas las pantallas; al bajar, los platos pasan de lado) ── */
   const carta = $("[data-carta]");
   const pista = $("[data-pista]");
   const barraCarta = $("[data-barra]");
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 821px)", () => {
+  mm.add("(min-width: 0px)", () => {
     if (!carta || !pista) return undefined;
     doc.classList.add("js-pin");
     const distancia = () => Math.max(0, pista.scrollWidth - window.innerWidth);
