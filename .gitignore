@@ -1,0 +1,12 @@
+# Configuración local de herramientas
+.claude/
+.impeccable/
+.taste-skill/
+
+# Copia de respaldo de la versión anterior (queda solo en local)
+_v1/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carta · 1537 Gastrobar en Pasto · Cocina, coctelería y licores</title>
+  <meta name="description" content="La carta de 1537 en Pasto: imperdibles de la casa, cócteles clásicos y de autor, licores por botella y shot, bebidas, comida y promociones, con precios.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="icon" href="https://1537pasto.com/experiencia/assets/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://degegjxjnylvuxfwiljz.supabase.co">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Caslon+Text:ital@1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="escenas.css">
+  <link rel="stylesheet" href="detalle.css">
+</head>
+<body>
+  <a class="skip" href="#carta">Saltar a la carta</a>
+
+  <header class="top">
+    <a class="marca" href="../index.html" aria-label="1537, volver al inicio">
+      <img src="https://1537pasto.com/experiencia/assets/emblem.png" alt="" width="28" height="28">
+      <span>1537</span>
+    </a>
+    <div class="top-acciones">
+      <button class="icono" type="button" data-abrir-buscar aria-label="Buscar en la carta">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn-sm" href="../reservas/plano.html"><span>Reservar</span></a>
+    </div>
+  </header>
+
+  <main id="carta">
+    <!-- Portada: LA [botella] CARTA, las botellas se abren al bajar -->
+    <section class="portada" aria-labelledby="titulo" data-portada>
+      <div class="portada-escena" data-portada-escena>
+        <div class="portada-brillo" aria-hidden="true"></div>
+        <p class="ojo portada-ojo" data-enter>Gastrobar · Pasto, Nariño</p>
+        <h1 id="titulo" class="portada-titulo"><span class="pt pt-a" data-pt="a">La</span><span class="pt pt-b" data-pt="b">carta</span></h1>
+        <div class="botellas" aria-hidden="true">
+          <img class="bt bt-i" data-bt="i" src="https://1537pasto.com/products/licores/royal-salute-21-anos.png" alt="" width="600" height="600">
+          <img class="bt bt-d" data-bt="d" src="https://1537pasto.com/products/licores/1800-cristalino.png" alt="" width="600" height="600">
+          <img class="bt bt-c" data-bt="c" src="https://1537pasto.com/products/licores/don-julio-reposado.png" alt="" width="600" height="600" fetchpriority="high">
+        </div>
+        <p class="portada-sub" data-enter>Cocina con papa nativa y uvilla, coctelería de autor y licores por botella o shot. Precios en pesos colombianos.</p>
+      </div>
+    </section>
+
+    <div class="franja-platos" aria-hidden="true" data-franja></div>
+
+    <nav class="cats" aria-label="Categorías de la carta" data-cats>
+      <div class="cats-pista" data-cats-pista>
+        <span class="cats-luz" aria-hidden="true" data-cats-luz></span>
+      </div>
+    </nav>
+
+    <div data-secciones></div>
+
+    <section class="cierre" aria-labelledby="cierre-t">
+      <h2 id="cierre-t">¿Ya sabes qué vas a pedir?</h2>
+      <p>Reserva tu mesa o palco y llega directo a la noche.</p>
+      <div class="cierre-acciones">
+        <a class="btn" href="../reservas/plano.html"><span>Reservar mesa o palco</span></a>
+        <a class="btn btn-linea" href="https://wa.me/573135264166"><span>Preguntar por WhatsApp</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>1537 · Gastrobar en Pasto, Nariño · Precios sujetos a cambio sin previo aviso.</p>
+  </footer>
+
+  <!-- Detalle de producto: color del capítulo, anterior/siguiente y relacionados -->
+  <dialog class="det" data-det aria-labelledby="det-t">
+    <div class="det-panel" data-det-panel>
+      <div class="det-escena" data-det-escena>
+        <span class="det-asa" aria-hidden="true"></span>
+        <img class="det-img" data-det-img alt="" width="900" height="900">
+        <div class="det-nav">
+          <button type="button" data-det-prev aria-label="Producto anterior">←</button>
+          <span class="det-cuenta" data-det-cuenta aria-live="polite"></span>
+          <button type="button" data-det-next aria-label="Producto siguiente">→</button>
+        </div>
+      </div>
+      <div class="det-info" data-det-info>
+        <div class="det-meta"><span class="det-cat" data-det-cat></span><span data-det-sello hidden></span></div>
+        <h2 id="det-t" class="det-titulo" data-det-titulo></h2>
+        <p class="det-desc" data-det-desc></p>
+        <ul class="det-precios" data-det-precios></ul>
+        <div class="det-acciones">
+          <a class="btn" data-det-wa href="https://wa.me/573135264166"><span>Preguntar por WhatsApp</span></a>
+          <a class="btn btn-linea" href="../reservas/plano.html"><span>Reservar mesa</span></a>
+        </div>
+        <div class="det-rel" data-det-rel-wrap>
+          <h3 class="det-rel-t" data-det-rel-t></h3>
+          <ul class="det-rel-lista" data-det-rel></ul>
+        </div>
+      </div>
+      <button class="det-cerrar" type="button" data-det-cerrar aria-label="Cerrar">×</button>
+    </div>
+  </dialog>
+
+  <!-- Búsqueda -->
+  <dialog class="buscador" data-buscador aria-label="Buscar en la carta">
+    <div class="buscador-cuerpo">
+      <div class="buscador-barra">
+        <label class="sr" for="q">Buscar en toda la carta</label>
+        <input id="q" type="search" placeholder="Busca un plato, cóctel o licor" autocomplete="off" data-q>
+        <button class="buscador-cerrar" type="button" data-cerrar-buscar>Cerrar</button>
+      </div>
+      <p class="buscador-estado" data-q-estado aria-live="polite"></p>
+      <ul class="lista" data-q-res></ul>
+    </div>
+  </dialog>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
+      }
+    }
+  </script>
+  <script type="module" src="menu.js"></script>
+  <script type="module" src="escenas.js"></script>
+</body>
+</html>

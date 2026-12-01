@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reserva tu mesa o palco · 1537 Gastrobar en Pasto</title>
+  <meta name="description" content="Elige noche, hora y personas, recorre el salón de 1537 y escoge tu mesa o palco en el plano.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="icon" href="https://1537pasto.com/experiencia/assets/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Caslon+Text:ital@1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="plano.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Saltar a la reserva</a>
+
+  <header class="barra">
+    <a class="marca" href="../index.html" aria-label="1537, volver al inicio">
+      <img src="https://1537pasto.com/experiencia/assets/emblem.png" alt="" width="28" height="28">
+      <span>1537</span>
+    </a>
+    <p class="barra-titulo">Reserva tu lugar</p>
+    <span class="concepto" title="Propuesta de diseño: la disponibilidad que se ve es simulada">Concepto · disponibilidad simulada</span>
+    <a class="barra-link" href="https://wa.me/573135264166">WhatsApp</a>
+  </header>
+
+  <main class="app">
+    <!-- Escena: la maqueta del salón -->
+    <section class="escena" aria-label="Plano del salón de 1537" data-escena>
+      <div class="maqueta" data-maqueta>
+        <img class="plano" src="https://1537pasto.com/booking-assets/plan-941-2b2f9eb7035a.webp" alt="Plano del salón: tarima y pantalla arriba, palcos de madera a la izquierda, mesas al centro, barra y cocina a la derecha, baños abajo" width="941" height="1672">
+        <div class="luz" aria-hidden="true"></div>
+        <div class="marcas" data-marcas></div>
+      </div>
+
+      <div class="escena-ui">
+        <div class="zonas" role="group" aria-label="Ir a una zona">
+          <button class="zona" type="button" data-zona="todo" aria-pressed="true">Todo el salón</button>
+          <button class="zona" type="button" data-zona="G" aria-pressed="false">Galeras</button>
+          <button class="zona" type="button" data-zona="C" aria-pressed="false">Cocha</button>
+          <button class="zona" type="button" data-zona="L" aria-pressed="false">Lajas</button>
+        </div>
+        <p class="leyenda" aria-hidden="true"><span><i class="libre"></i>Libre</span><span><i class="ocup"></i>Reservado</span></p>
+        <button class="volver" type="button" data-volver hidden>← Ver todo el salón</button>
+      </div>
+      <p class="escena-pista" data-pista>Toca una mesa o un palco</p>
+    </section>
+
+    <!-- Panel: noche, hora, personas, lugar y pase -->
+    <aside class="panel" id="panel" aria-label="Datos de la reserva">
+      <div class="panel-cuerpo">
+        <h1>Elige tu noche y tu lugar</h1>
+        <p class="nota">Abrimos de miércoles a sábado. Llegadas de 6:00 a 9:30 p.&nbsp;m.</p>
+
+        <fieldset class="paso">
+          <legend><span class="n">1</span> Noche</legend>
+          <div class="fichas fichas-scroll" data-fechas></div>
+        </fieldset>
+
+        <fieldset class="paso">
+          <legend><span class="n">2</span> Hora de llegada</legend>
+          <div class="fichas fichas-grid" data-horas></div>
+        </fieldset>
+
+        <div class="paso paso-fila">
+          <span class="paso-titulo" id="personas-t"><span class="n">3</span> Personas</span>
+          <div class="contador" role="group" aria-labelledby="personas-t">
+            <button type="button" data-menos aria-label="Una persona menos">−</button>
+            <output data-personas aria-live="polite">2</output>
+            <button type="button" data-mas aria-label="Una persona más">+</button>
+          </div>
+        </div>
+
+        <div class="paso">
+          <span class="paso-titulo"><span class="n">4</span> Lugar</span>
+          <div class="lugar" data-lugar aria-live="polite">
+            <p class="lugar-vacio">Toca una mesa o un palco en el plano.</p>
+          </div>
+        </div>
+
+        <!-- El pase aparece cuando el lugar está elegido -->
+        <div class="pase" data-pase hidden>
+          <div class="pase-arriba">
+            <img src="https://1537pasto.com/experiencia/assets/emblem.png" alt="" width="26" height="26">
+            <span class="pase-tipo">Pase de mesa</span>
+            <span class="pase-num" data-pase-num>G-2</span>
+          </div>
+          <dl class="pase-datos">
+            <div><dt>Noche</dt><dd data-pase-fecha>—</dd></div>
+            <div><dt>Llegada</dt><dd data-pase-hora>—</dd></div>
+            <div><dt>Personas</dt><dd data-pase-personas>2</dd></div>
+            <div><dt>Zona</dt><dd data-pase-zona>—</dd></div>
+          </dl>
+          <div class="pase-corte" aria-hidden="true"></div>
+          <div class="pase-abajo">
+            <span class="pase-dir">Calle 20 · Av. Los Estudiantes · Pasto</span>
+            <span class="pase-barras" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <p class="falta" data-falta aria-live="polite"></p>
+      </div>
+
+      <div class="panel-accion">
+        <a class="btn" href="https://wa.me/573135264166" data-confirmar aria-disabled="true"><span data-confirmar-txt>Elige noche, hora y lugar</span></a>
+        <p class="aviso">La disponibilidad se confirma por WhatsApp antes de la llegada.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="plano.js" defer></script>
+</body>
+</html>

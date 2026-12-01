@@ -1,0 +1,52 @@
+/* 1537 · Reservas 3D: lienzo, etiquetas proyectadas y carga */
+.escena-3d { perspective: none; background: #0a0908; }
+.escena-3d::after { z-index: 2; }
+.lienzo { position: absolute; inset: 0; }
+.lienzo canvas { display: block; width: 100% !important; height: 100% !important; touch-action: manipulation; }
+
+.etiquetas { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.e3 {
+  position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(241, 232, 214, .32); background: rgba(12, 11, 10, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  color: var(--hueso); font: 700 .95rem/1 var(--display); letter-spacing: .04em; white-space: nowrap;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .9);
+  transition: opacity .4s, background-color .25s, color .25s, border-color .25s, box-shadow .3s;
+}
+.e3::before { content: ""; position: absolute; inset: -8px -4px; }
+.e3::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 12px; background: linear-gradient(rgba(241, 232, 214, .6), transparent); }
+.e3-tipo { display: none; font: 500 .62rem/1 var(--texto); letter-spacing: .12em; text-transform: uppercase; color: var(--hueso-3); }
+.e3:hover, .e3.is-hover { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+.e3:hover .e3-tipo, .e3.is-hover .e3-tipo { display: inline; color: #5b5346; }
+.e3.is-libre { border-color: rgba(127, 199, 154, .7); }
+.e3.is-libre .e3-id::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #7fc79a; box-shadow: 0 0 6px #7fc79a; vertical-align: 2px; }
+.e3.is-ocupado { opacity: .42; text-decoration: line-through; text-decoration-thickness: 1px; cursor: not-allowed; }
+.e3.is-ocupado:hover { background: rgba(12, 11, 10, .78); color: var(--hueso); border-color: rgba(241, 232, 214, .32); }
+.e3.is-sel { z-index: 2; min-height: 36px; padding: 0 15px; font-size: 1.15rem; background: var(--oro); color: var(--negro); border-color: var(--oro-2); box-shadow: 0 0 0 6px rgba(209, 167, 90, .22), 0 14px 30px -10px rgba(209, 167, 90, .7); }
+.e3.is-sel .e3-tipo { display: inline; color: #4a3a1b; }
+.e3.is-sel .e3-id::before { display: none; }
+
+/* Al acercarse, se ven solo las etiquetas cercanas; sentado, solo la tuya */
+.tiene-sel .etiquetas .e3:not(.is-sel) { opacity: .25; }
+.escena .etiquetas.pov .e3 { opacity: 0; pointer-events: none; }
+
+/* Carga */
+.cargador { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: #0a0908; transition: opacity .8s, visibility .8s; }
+.cargador span { font: 600 .78rem/1 var(--texto); letter-spacing: .24em; text-transform: uppercase; color: var(--oro); animation: titila 1.6s ease-in-out infinite; }
+.escena.listo .cargador { opacity: 0; visibility: hidden; }
+@keyframes titila { 50% { opacity: .35; } }
+
+/* Vista desde el asiento: un velo de cine arriba y abajo */
+.escena-3d::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1s;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .65) 0, transparent 16%, transparent 80%, rgba(0, 0, 0, .7) 100%);
+}
+.escena-3d.tiene-sel::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .e3, .cargador { transition: none; }
+  .cargador span { animation: none; }
+}
+@media (max-width: 560px) {
+  .e3 { min-height: 26px; padding: 0 8px; font-size: .82rem; }
+}
