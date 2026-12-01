@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 # Un solo despliegue a la vez; si llega uno nuevo, no se cancela el que está en curso.
 concurrency:
@@ -17,11 +18,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  desplegar:
+  # 1) Revisa el código, arma la carpeta del sitio y la sube como artefacto.
+  armar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@v7
@@ -51,6 +50,14 @@ jobs:
         with:
           path: _sitio
 
+  # 2) Publica el artefacto cuando el primer job ya terminó y quedó registrado.
+  publicar:
+    needs: armar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
       - name: Publicar
         id: despliegue
         uses: actions/deploy-pages@v5
