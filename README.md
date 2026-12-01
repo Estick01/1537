@@ -6,7 +6,9 @@ Propuesta de rediseño de la web de **1537 Gastrobar** (Pasto, Nariño): página
 
 ## Cómo verlo
 
-Las páginas usan módulos de JavaScript, así que no funcionan abriendo el archivo con doble clic. Hay que servir la carpeta:
+**En línea:** https://estick01.github.io/1537/ (se publica solo con GitHub Actions cada vez que se sube algo a `main`; ver `.github/workflows/deploy.yml`).
+
+**En local:** las páginas usan módulos de JavaScript, así que no funcionan abriendo el archivo con doble clic. Hay que servir la carpeta:
 
 ```powershell
 python -m http.server 5541
