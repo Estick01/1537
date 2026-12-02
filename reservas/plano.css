@@ -127,7 +127,9 @@ button { font: inherit; color: inherit; }
 .paso-fila .paso-titulo { margin: 0; }
 
 .fichas { display: flex; gap: 6px; }
-.fichas-scroll { overflow-x: auto; padding-bottom: 6px; margin-right: -28px; padding-right: 28px; scroll-snap-type: x proximity; scrollbar-width: none; }
+/* Las 8 noches en cuadrícula 4×2: se ven todas, sin desplazamiento ni fichas cortadas. */
+.fichas-scroll { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fichas-scroll .ficha { padding: 9px 4px; }
 .fichas-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .ficha {
   flex: none; display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 9px 12px; scroll-snap-align: start;
@@ -214,7 +216,6 @@ button { font: inherit; color: inherit; }
   .maqueta { --mw: min(64vw, calc(62svh * .5)); }
   .panel { border-left: 0; border-top: 1px solid var(--linea); }
   .panel-cuerpo { overflow: visible; padding: 24px 20px 8px; }
-  .fichas-scroll { margin-right: -20px; padding-right: 20px; }
   .panel-accion { position: sticky; bottom: 0; z-index: 10; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: rgba(20, 18, 16, .94); backdrop-filter: blur(12px); }
   .pase-corte::before, .pase-corte::after { background: var(--negro-2); }
 }
